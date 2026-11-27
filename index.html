@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarditoMisiMusic</title>
+<link rel="icon" href="https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s160-c-k-c0x00ffffff-no-rj">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf9f6;--ink:#1b1730;--mu:#6c6783;--ln:#e9e4f0;--red:#ff3d57;--vio:#7c4dff;--soft:#f1ecff;--g:linear-gradient(95deg,#ff3d57,#7c4dff)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 'Plus Jakarta Sans',sans-serif}
+h1,h2,h3{margin:0 0 .4em;font-weight:800;line-height:1.1;letter-spacing:-.02em}h2{font-size:clamp(1.8rem,4vw,2.7rem)}h3{font-size:1.1rem;letter-spacing:-.01em}.mu{color:var(--mu)}
+svg{width:1em;height:1em;fill:currentColor;vertical-align:-.12em}
+header{position:sticky;top:0;z-index:20;background:#fbf9f6ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nv{max-width:1240px;margin:auto;display:flex;align-items:center;gap:.4rem;padding:.7rem 1.4rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.15rem;margin-right:auto;cursor:pointer;background:none;border:0;color:var(--ink)}.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}.brand span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv .t{background:none;border:0;font:600 .98rem 'Plus Jakarta Sans';color:var(--ink);padding:.5rem .9rem;border-radius:99px;cursor:pointer}.nv .t:hover{background:var(--soft)}.nv .t.on{background:var(--ink);color:#fff}
+.ico{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--ink);font-size:1.15rem}.ico:hover{background:var(--soft)}#burger{display:none}
+.links{display:contents}main{min-height:80vh}.v{display:none;animation:in .5s}.v.on{display:block}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.w{max-width:1240px;margin:auto;padding:4.5rem 1.4rem}.w.s{padding-top:2.5rem;padding-bottom:2.5rem}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 20%,#ffe3ea,transparent 60%),radial-gradient(700px 500px at 0 100%,#e6ddff,transparent 60%)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;min-height:calc(100vh - 66px);padding-top:3rem;padding-bottom:5rem}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--ln);border-radius:99px;padding:.3rem 1rem;font-weight:600;font-size:.9rem;color:var(--mu);margin-bottom:1.2rem}
+.hero h1{font-size:clamp(3rem,7.5vw,6rem);background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.3em}
+.hero p.lead{font-size:1.25rem;color:var(--mu);max-width:540px}
+.btn{display:inline-flex;gap:.5rem;align-items:center;background:var(--red);color:#fff;border:2px solid var(--red);border-radius:99px;padding:.8rem 1.7rem;font:800 1rem 'Plus Jakarta Sans';cursor:pointer;text-decoration:none;transition:.2s;margin:.3rem .3rem .3rem 0}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #ff3d5744}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff;box-shadow:none}.btn.sm{padding:.4rem 1.1rem;font-size:.88rem}
+.ph{position:relative;aspect-ratio:1;max-width:520px;margin:auto;width:100%}.ph:before{content:"";position:absolute;inset:-6% -6% 6% 6%;background:var(--g);border-radius:48% 52% 45% 55%/55% 45% 55% 45%;opacity:.9;animation:mo 9s ease-in-out infinite alternate}
+@keyframes mo{to{border-radius:55% 45% 55% 45%/45% 55% 45% 55%;transform:rotate(6deg)}}
+.ph img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:36px;box-shadow:0 30px 70px #1b173033;border:8px solid #fff}
+.chip{position:absolute;background:#fff;border-radius:16px;padding:.6rem 1rem;box-shadow:0 14px 40px #1b17302e;font-weight:800;font-size:.9rem;animation:bob 4s ease-in-out infinite alternate}.chip small{display:block;color:var(--mu);font-weight:600}
+@keyframes bob{to{transform:translateY(-12px)}}
+.down{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-size:1.2rem;animation:bob 1.6s ease-in-out infinite alternate}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}.stat{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:1.2rem 1.4rem}.stat b{display:block;font-size:2.4rem;font-weight:800;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.6rem}
+.card{background:#fff;border:1px solid var(--ln);border-radius:22px;overflow:hidden;transition:.25s}.song:hover{transform:translateY(-6px);box-shadow:0 24px 50px #1b17301f}.dim{opacity:.45}
+.th{position:relative;aspect-ratio:16/9;background:#ddd center/cover;cursor:pointer}.th iframe{width:100%;height:100%;border:0;display:block}
+.pl{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:#ffffffee;color:var(--red);display:grid;place-items:center;font-size:1.5rem;transition:.2s}.th:hover .pl{transform:scale(1.15);background:var(--red);color:#fff}
+.cb{padding:1.1rem 1.2rem 1.2rem}.cb small{font-weight:600}
+.st{display:flex;align-items:center;gap:.1rem;margin:.6rem 0}.st button{background:none;border:0;color:#d6cfe6;font-size:1.45rem;cursor:pointer;padding:0 .08rem;transition:.15s}.st button.on,.st button:hover{color:#ffb400}.st button:hover{transform:scale(1.3)}.st span{margin-left:.5rem;font-size:.85rem;color:var(--mu)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.fav{display:inline-flex;gap:.4rem;align-items:center;background:#fff;border:2px solid var(--ln);color:var(--ink);border-radius:99px;padding:.3rem 1rem;cursor:pointer;font:700 .88rem 'Plus Jakarta Sans';transition:.2s}.fav:hover{border-color:var(--red);color:var(--red)}.fav.on{background:var(--red);border-color:var(--red);color:#fff}
+.mini{background:var(--soft);border:0;border-radius:99px;padding:.3rem .9rem;font:700 .8rem 'Plus Jakarta Sans';cursor:pointer;color:var(--vio)}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}.bar input{flex:1;min-width:200px;margin:0}.pill{background:#fff;border:1px solid var(--ln);border-radius:99px;padding:.55rem 1.2rem;font:700 .92rem 'Plus Jakarta Sans';cursor:pointer;color:var(--ink)}.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input,textarea{width:100%;background:#fff;color:var(--ink);border:2px solid var(--ln);border-radius:14px;padding:.75rem 1rem;font:inherit;margin:.3rem 0;transition:.2s}input:focus,textarea:focus{outline:0;border-color:var(--vio);box-shadow:0 0 0 4px #7c4dff22}
+.form{background:#fff;border:1px solid var(--ln);border-radius:22px;padding:1.4rem;margin-bottom:1.5rem}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:1rem;align-items:end;margin-bottom:1.6rem}.pod>div{background:#fff;border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:1.4rem 1rem;text-align:center}.pod>div:nth-child(2){background:var(--g);color:#fff;padding-top:3.4rem;padding-bottom:2rem;border:0}.pod b{display:block;font-size:3.4rem;line-height:1}.pod .mu{color:inherit;opacity:.8}
+.rk{display:grid;grid-template-columns:2.4rem 1fr auto;gap:1rem;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:.8rem 1.1rem;position:relative;overflow:hidden;margin:.6rem 0}.rk i{position:absolute;inset:0 auto 0 0;background:#7c4dff18}.rk>*{position:relative}.rk b{font-size:1.3rem;color:var(--vio)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}.split img{width:100%;border-radius:32px;aspect-ratio:1;object-fit:cover;box-shadow:0 30px 60px #1b173026}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}.facts div{background:#fff;border:1px solid var(--ln);border-left:5px solid var(--red);border-radius:16px;padding:1.1rem 1.3rem;font-weight:600}.facts div:nth-child(even){border-left-color:var(--vio)}
+.post{background:#fff;border:1px solid var(--ln);border-radius:22px;padding:1.3rem 1.5rem;margin:1rem 0}.post.cre{border:2px solid var(--vio);background:#faf7ff}
+.bd{background:var(--g);color:#fff;border-radius:99px;padding:.15rem .7rem;font-size:.72rem;font-weight:800;vertical-align:middle}
+.opt{position:relative;display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--ln);border-radius:14px;padding:.65rem 1rem;margin:.4rem 0;cursor:pointer;overflow:hidden;font:600 1rem 'Plus Jakarta Sans'}.opt i{position:absolute;inset:0 auto 0 0;background:#7c4dff22;transition:width .6s}.opt span{position:relative}.opt.me{border-color:var(--vio)}
+.rep{border-left:3px solid var(--ln);padding-left:1rem;margin:.7rem 0 .7rem .2rem}
+.cta{background:var(--g);border-radius:32px;color:#fff;padding:3.5rem 2rem;text-align:center}.cta h2{margin-bottom:.4rem}.cta .btn{background:#fff;color:var(--ink);border-color:#fff}
+footer{background:var(--ink);color:#cfc8e4;margin-top:4rem}footer .w{padding:3rem 1.4rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}footer h3{color:#fff}footer a{display:block;color:#cfc8e4;text-decoration:none;padding:.15rem 0;cursor:pointer}footer a:hover{color:#fff}
+.cr{display:none}body.creator .cr{display:block}body.creator span.cr,body.creator button.cr{display:inline-block}
+body.creator [data-t]{outline:2px dashed var(--vio);outline-offset:4px;cursor:text;border-radius:4px}
+#mode{display:none;position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;font-weight:700;padding:.7rem 1.3rem;border-radius:99px;z-index:40;box-shadow:0 14px 40px #0006}body.creator #mode{display:block}
+#toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-140px);background:var(--ink);color:#fff;font-weight:700;padding:.75rem 1.5rem;border-radius:99px;transition:.35s;z-index:60}#toast.on{transform:translate(-50%,0)}
+dialog{background:#fff;color:var(--ink);border:0;border-radius:24px;padding:1.8rem;max-width:400px;box-shadow:0 40px 100px #0005}dialog::backdrop{background:#1b1730aa}
+pre{background:var(--ink);color:#e8e2ff;border-radius:16px;padding:1rem;overflow:auto;font-size:.78rem;max-height:340px}.cf{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:70}
+@media(max-width:860px){.hero .w,.split,footer .w{grid-template-columns:1fr}.pod{grid-template-columns:1fr}.w{padding:3rem 1.1rem}#burger{display:grid}.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fbf9f6;padding:.6rem 1rem 1rem;border-bottom:1px solid var(--ln);flex-direction:column}.links.open{display:flex}.nv{position:relative}.chip{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><div class="nv"><button class="brand" data-go="inicio"><img src="https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s160-c-k-c0x00ffffff-no-rj" alt="Logo"><span>MarditoMisiMusic</span></button>
+<nav class="links" id="links"></nav>
+<a class="ico" href="https://www.youtube.com/channel/UC3DdOEjTEPCvcUnD6nRSyJw" target="_blank" rel="noopener" aria-label="YouTube" id="i-yt"></a><a class="ico" href="https://www.tiktok.com/@marditomisipussymusic" target="_blank" rel="noopener" aria-label="TikTok" id="i-tt"></a><button class="ico" id="burger" aria-label="Menú" style="background:none;border:0;cursor:pointer"></button></div></header>
+
+<main>
+<div class="v" id="v-inicio">
+<div class="hero"><div class="w"><div>
+<h1 data-t="heroTitle">Fans de MarditoMisiMusic</h1>
+<p class="lead" data-t="heroText">Escucha cada canción en cuanto sale, ponle nota, vota tu favorita y cuéntame qué quieres escuchar después.</p>
+<button class="btn" data-go="canciones">Ver canciones <span class="ia"></span></button><button class="btn o" data-go="foro">Entrar al foro</button></div>
+<div class="ph"><img src="https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s800-c-k-c0x00ffffff-no-rj" onerror="this.onerror=null;this.src='https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s160-c-k-c0x00ffffff-no-rj'" alt="La gata del canal"><div class="chip" style="left:-4%;bottom:14%" id="chip1"></div><div class="chip" style="right:-2%;top:10%;animation-delay:-2s" id="chip2"></div></div></div>
+<button class="down" id="down" aria-label="Bajar"></button></div>
+<div class="w s" id="after"><div class="stats" id="stats"></div></div>
+<div class="w s"><div class="sh"><h2>Últimos vídeos</h2><button class="btn o sm" data-go="canciones">Ver todos</button></div><div class="grid" id="latest"></div></div>
+<div class="w s"><div class="split" style="align-items:start"><div><div class="sh"><h2>Top fans</h2><button class="btn o sm" data-go="ranking">Ranking completo</button></div><div id="mrank"></div></div><div><div class="sh"><h2>Novedades</h2><button class="btn o sm" data-go="novedades">Ver todas</button></div><div id="mnews"></div></div></div></div>
+<div class="w"><div class="cta"><h2 data-t="ctaT">Tu opinión decide la próxima canción</h2><p data-t="ctaP" style="opacity:.9;font-size:1.1rem">Deja tu idea o abre un tema en el foro. Todo se lee.</p><button class="btn" data-go="ideas">Proponer una idea</button></div></div></div>
+
+<div class="v" id="v-canciones"><div class="w"><div class="sh"><div><h2>Canciones</h2><p class="mu" style="margin:0">Los vídeos se cargan solos desde el canal en cuanto se publican.</p></div></div>
+<div class="cr form"><h3>Añadir o actualizar un vídeo a mano</h3><input id="sUrl" placeholder="Enlace de YouTube"><input id="sTitle" placeholder="Título (opcional)"><input id="sDesc" placeholder="Descripción corta"><button class="btn sm" data-act="addsong">Guardar</button></div>
+<div class="bar"><input id="q" placeholder="Buscar una canción"><button class="pill on" data-sort="new">Más recientes</button><button class="pill" data-sort="nota">Mejor nota</button><button class="pill" data-sort="fav">Más votadas</button></div><div class="grid" id="songs"></div></div></div>
+
+<div class="v" id="v-ranking"><div class="w"><h2>Ranking de fans</h2><p class="mu">Cada persona tiene un voto a favorita (se puede cambiar) y una nota por canción. Vota desde <a href="#" data-go="canciones" style="color:var(--vio);font-weight:700">Canciones</a>.</p><div class="pod" id="pod"></div><div id="rank"></div></div></div>
+
+<div class="v" id="v-bio"><div class="w"><div class="split"><div><span class="eyebrow">Biografía</span><h2 data-t="bioT">La historia detrás de la música</h2>
+<p data-t="bio1" style="font-size:1.12rem">Mardito Misi empezó haciendo música por pura diversión y acabó montando una comunidad entera. Sus canciones mezclan humor, ritmo y muchísima personalidad.</p>
+<p data-t="bio2" style="font-size:1.12rem">Su musa y mayor crítica es su gata, la protagonista de la foto del canal. Cada tema nuevo pasa primero por su aprobación.</p>
+<p data-t="bio3" style="font-size:1.12rem">Esta web existe para que los fans decidan, opinen y descubran antes que nadie lo que viene.</p></div>
+<img src="https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s800-c-k-c0x00ffffff-no-rj" onerror="this.onerror=null;this.src='https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s160-c-k-c0x00ffffff-no-rj'" alt="La gata del canal"></div>
+<div class="facts"><div data-t="f1">Estilo: pop con mucha cara dura</div><div data-t="f2">Productora oficial: una gata</div><div data-t="f3">Base de operaciones: España</div><div data-t="f4">Próximo objetivo: vuestras ideas</div></div></div></div>
+
+<div class="v" id="v-novedades"><div class="w"><h2>Novedades del autor</h2><p class="mu">Lo próximo que viene, contado por el creador.</p>
+<div class="cr form"><h3>Nueva novedad</h3><input id="nT" placeholder="Título"><textarea id="nB" rows="3" placeholder="Cuenta qué viene"></textarea><button class="btn sm" data-act="post" data-type="news" data-t2="nT" data-b2="nB">Publicar</button></div><div id="f-news"></div></div></div>
+
+<div class="v" id="v-ideas"><div class="w"><h2>Ideas de los fans</h2><p class="mu">Propón canciones, colaboraciones o vídeos. El creador lo lee todo.</p>
+<div class="form"><input id="iT" placeholder="Tu idea en pocas palabras" maxlength="80"><textarea id="iB" rows="3" maxlength="800" placeholder="Cuéntala con detalle"></textarea><button class="btn sm" data-act="post" data-type="idea" data-t2="iT" data-b2="iB">Enviar idea</button></div><div id="f-idea"></div></div></div>
+
+<div class="v" id="v-foro"><div class="w"><h2>Foro</h2><p class="mu">Habla con otros fans y responde a las encuestas del creador.</p>
+<div class="cr form"><h3>Encuesta del creador</h3><input id="pT" placeholder="Pregunta"><input id="pO" placeholder="Opciones separadas por comas (Sí, No, Quizá)"><button class="btn sm" data-act="poll">Lanzar encuesta</button></div>
+<div class="form"><input id="tT" placeholder="Título del tema" maxlength="80"><textarea id="tB" rows="3" maxlength="800" placeholder="Escribe tu mensaje"></textarea><button class="btn sm" data-act="post" data-type="thread" data-t2="tT" data-b2="tB">Crear tema</button></div><div id="f-thread"></div></div></div>
+
+<div class="v" id="v-instalacion"><div class="w"><h2>Instalación</h2>
+<p>1) En Firebase activa <b>Firestore Database</b> y, en Authentication, el método <b>Anónimo</b>. 2) Escribe tu clave secreta de creador, copia las reglas y pégalas en Firestore, Reglas, Publicar. 3) En la web pulsa <b>Ctrl + M + Espacio</b>, escribe la clave y serás creador.</p>
+<input id="clave" placeholder="Tu clave secreta de creador" autocomplete="off"><pre id="rules"></pre><button class="btn" data-act="copyrules">Copiar reglas</button></div></div>
+</main>
+
+<footer><div class="w"><div><h3 style="font-size:1.4rem">MarditoMisiMusic</h3><p data-t="foot">Web de fans no oficial, hecha con cariño y mucha gata.</p></div><div><h3>Explorar</h3><a data-go="canciones">Canciones</a><a data-go="ranking">Ranking</a><a data-go="novedades">Novedades</a></div><div><h3>Comunidad</h3><a data-go="ideas">Ideas</a><a data-go="foro">Foro</a><a href="https://www.youtube.com/channel/UC3DdOEjTEPCvcUnD6nRSyJw" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@marditomisipussymusic" target="_blank" rel="noopener">TikTok</a></div></div></footer>
+
+<dialog id="dlg"><h3>Modo creador</h3><p class="mu">Introduce tu clave secreta.</p><input id="pw" type="password" placeholder="Clave" autocomplete="off"><p><button class="btn sm" id="pwok">Entrar</button> <button class="btn o sm" id="pwno">Cancelar</button></p></dialog>
+<div id="mode">Modo creador activo: pincha en cualquier texto para editarlo</div><div id="toast"></div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInAnonymously}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,doc,setDoc,addDoc,deleteDoc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCS2B5UT3lPtl0rVZMKP6QG86opx97wXnQ",authDomain:"mardito-bdfcd.firebaseapp.com",projectId:"mardito-bdfcd",storageBucket:"mardito-bdfcd.firebasestorage.app",messagingSenderId:"151204582262",appId:"1:151204582262:web:94f0de23833385e15da057"});
+const auth=getAuth(app),db=getFirestore(app),CH="UC3DdOEjTEPCvcUnD6nRSyJw";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P={play:"M8 5v14l11-7z",star:"M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z",heart:"M12 21s-8-5.2-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 5.800-8 11-8 11z",yt:"M23 7.2a3 3 0 00-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 001 7.200C.5 9 .5 12 .5 12s0 3 .5 4.800a3 3 0 002.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 002.100-2.100c.5-1.800.5-4.800.5-4.800s0-3-.5-4.800zM10 15.500v-7l6 3.500z",tt:"M16.600 2h-3.300v13.400a2.800 2.800 0 11-2.800-2.800c.3 0 .6 0 .8.100V9.300a6.100 6.100 0 106.100 6.100V8.700a7.500 7.500 0 004.300 1.400V6.800a4.300 4.300 0 01-4.300-4.300z",ar:"M4 11h12.200l-5.600-5.600L12 4l8 8-8 8-1.400-1.400 5.600-5.600H4z",dn:"M11 4v12.200l-5.600-5.600L4 12l8 8 8-8-1.400-1.400-5.600 5.600V4z",mn:"M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"};
+const ic=n=>`<svg viewBox="0 0 24 24"><path d="${P[n].replace(/(\d)\.(\d{3})(?=\d)/g,"$1.$2")}"/></svg>`;
+$("#i-yt").innerHTML=ic("yt");$("#i-tt").innerHTML=ic("tt");$("#burger").innerHTML=ic("mn");$("#down").innerHTML=ic("dn");$$(".ia").forEach(e=>e.innerHTML=ic("ar"));
+const TABS=[["inicio","Inicio"],["canciones","Canciones"],["ranking","Ranking"],["bio","Biografía"],["novedades","Novedades"],["ideas","Ideas"],["foro","Foro"]];
+$("#links").innerHTML=TABS.map(t=>`<button class="t" data-go="${t[0]}">${t[1]}</button>`).join("");
+const S={songs:[],ratings:[],favs:[],posts:[],replies:[],pv:[],texts:{},vids:JSON.parse(localStorage.vids||"[]")};let V=null,U=null,CR=false,last=0,sort="new";
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)};
+function go(v){if(!$("#v-"+v))v="inicio";$$(".v").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));$$(".nv .t").forEach(e=>e.classList.toggle("on",e.dataset.go==v));$("#links").classList.remove("open");scrollTo(0,0);history.replaceState(0,"","#"+v);if(v=="instalacion")rules()}
+$("#burger").onclick=()=>$("#links").classList.toggle("open");
+const RULES=k=>`rules_version='2';
+service cloud.firestore{match /databases/{db}/documents{
+function adm(){return request.auth!=null&&exists(/databases/$(db)/documents/admins/$(request.auth.uid));}
+function sg(){return request.auth!=null;}
+match /admins/{u}{allow get:if sg()&&request.auth.uid==u;allow create,update:if sg()&&request.auth.uid==u&&request.resource.data.keys().hasOnly(['code'])&&request.resource.data.code=='${k}';}
+match /site/{d}{allow read:if true;allow write:if adm();}
+match /songs/{d}{allow read:if true;allow write:if adm();}
+match /ratings/{d}{allow read:if true;allow create,update:if sg()&&request.resource.data.keys().hasOnly(['songId','voter','rating'])&&request.resource.data.rating is int&&request.resource.data.rating>=1&&request.resource.data.rating<=5;allow delete:if adm();}
+match /favs/{d}{allow read:if true;allow create,update:if sg()&&request.resource.data.keys().hasOnly(['songId','voter']);allow delete:if adm();}
+match /pollVotes/{d}{allow read:if true;allow create,update:if sg()&&request.resource.data.keys().hasOnly(['pid','voter','opt'])&&request.resource.data.opt is int;allow delete:if adm();}
+match /posts/{d}{allow read:if true;allow create:if adm()||(sg()&&request.resource.data.type in ['idea','thread']&&request.resource.data.creator==false&&request.resource.data.title.size()<=80&&request.resource.data.body.size()<=1000);allow update,delete:if adm();}
+match /replies/{d}{allow read:if true;allow create:if sg()&&request.resource.data.body.size()<=500&&(request.resource.data.creator==false||adm());allow delete:if adm();}
+}}`;
+const rules=()=>{$("#rules").textContent=RULES(($("#clave").value||"PON_TU_CLAVE").replace(/['"\\]/g,""))};$("#clave").oninput=rules;
+async function voterId(u){try{const c=new AbortController();setTimeout(()=>c.abort(),3500);const ip=(await(await fetch("https://api.ipify.org?format=json",{signal:c.signal})).json()).ip;const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mardito|"+ip));return[...new Uint8Array(h)].slice(0,10).map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return"u"+u.uid}}
+onAuthStateChanged(auth,async u=>{if(!u){signInAnonymously(auth).catch(()=>toast("Activa el acceso anónimo en Firebase"));return}U=u;if(!V)V=await voterId(u);render()});
+// vídeos automáticos del canal (RSS de YouTube), se refrescan solos
+const ytId=u=>(String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||[])[1];
+async function loadVids(){const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+CH;let v=[];
+ try{const j=await(await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed))).json();v=(j.items||[]).map(i=>({yt:ytId(i.link),title:i.title,date:Date.parse(i.pubDate.replace(" ","T")+"Z")}))}catch(e){}
+ if(!v.length)try{const x=new DOMParser().parseFromString(await(await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(feed))).text(),"text/xml");v=[...x.querySelectorAll("entry")].map(e=>({yt:e.getElementsByTagName("yt:videoId")[0].textContent,title:e.querySelector("title").textContent,date:Date.parse(e.querySelector("published").textContent)}))}catch(e){}
+ v=v.filter(x=>x.yt);if(v.length){S.vids=v;localStorage.vids=JSON.stringify(v);render()}}
+loadVids();setInterval(loadVids,300000);
+// modo creador (Ctrl+M+Espacio) con clave, sin correos
+const keys=new Set();
+addEventListener("keydown",e=>{keys.add(e.code);if(e.ctrlKey&&keys.has("KeyM")&&keys.has("Space")){e.preventDefault();keys.clear();CR?setCR(false):($("#pw").value="",$("#dlg").showModal())}});
+addEventListener("keyup",e=>keys.delete(e.code));addEventListener("blur",()=>keys.clear());
+function setCR(on){CR=on;document.body.classList.toggle("creator",on);$$("[data-t]").forEach(e=>e.contentEditable=on);toast(on?"Modo creador activado":"Modo creador desactivado");render()}
+$("#pwno").onclick=()=>$("#dlg").close();
+$("#pwok").onclick=async()=>{try{await setDoc(doc(db,"admins",U.uid),{code:$("#pw").value});$("#dlg").close();setCR(true)}catch(e){toast("Clave incorrecta o reglas sin instalar")}};
+$("#pw").onkeydown=e=>{if(e.key=="Enter")$("#pwok").click()};
+const defaults={};$$("[data-t]").forEach(e=>defaults[e.dataset.t]=e.innerText);
+document.addEventListener("focusout",e=>{const k=e.target.dataset?.t;if(CR&&k)setDoc(doc(db,"site","texts"),{[k]:e.target.innerText},{merge:true}).then(()=>toast("Texto guardado")).catch(()=>toast("No se pudo guardar"))});
+onSnapshot(doc(db,"site","texts"),s=>{S.texts=s.data()||{};$$("[data-t]").forEach(e=>{if(document.activeElement!==e)e.innerText=S.texts[e.dataset.t]??defaults[e.dataset.t]})},()=>{});
+const sub=(n,k)=>onSnapshot(collection(db,n),s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+sub("songs","songs");sub("ratings","ratings");sub("favs","favs");sub("posts","posts");sub("replies","replies");sub("pollVotes","pv");
+const nick=()=>{if(CR)return"Mardito";let n=localStorage.nick;if(!n){n=(prompt("¿Con qué nombre quieres aparecer?")||"").trim().slice(0,20);if(n)localStorage.nick=n}return n||"Fan anónimo"};
+const cool=()=>{if(Date.now()-last<12000){toast("Espera unos segundos antes de volver a publicar");return false}last=Date.now();return true};
+const fd=t=>t?new Date(t).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"}):"";
+const when=t=>t?.toDate?fd(t.toDate()):"ahora";
+const boom=(x,y)=>{for(let i=0;i<18;i++){const s=document.createElement("i");s.className="cf";s.style.cssText=`left:${x}px;top:${y}px;background:${["#ff3d57","#7c4dff","#ffb400","#22c1a0"][i%4]}`;document.body.appendChild(s);const a=Math.random()*6.28,d=50+Math.random()*100;s.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-40}px) rotate(300deg)`,opacity:0}],{duration:850,easing:"ease-out"}).onfinish=()=>s.remove()}};
+const card=s=>`<article class="card song ${s.hidden?"dim":""}"><div class="th" data-act="play" data-y="${s.yt}" style="background-image:url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)"><span class="pl">${ic("play")}</span></div><div class="cb"><small class="mu">${fd(s.date)}</small><h3>${esc(s.title)}</h3>${s.desc?`<p class="mu" style="margin:0">${esc(s.desc)}</p>`:""}<div class="st">${[1,2,3,4,5].map(n=>`<button class="${n<=s.mine?"on":""}" data-act="rate" data-id="${s.yt}" data-n="${n}" aria-label="${n} estrellas">${ic("star")}</button>`).join("")}<span>${s.n?s.avg.toFixed(1)+" de 5 · "+s.n+" notas":"Sin notas todavía"}</span></div><div class="row"><button class="fav ${s.my?"on":""}" data-act="fav" data-id="${s.yt}">${ic("heart")} Favorita · ${s.fv}</button><button class="mini cr" data-act="editsong" data-id="${s.yt}">Editar</button><button class="mini cr" data-act="hidesong" data-id="${s.yt}" data-h="${s.hidden?0:1}">${s.hidden?"Mostrar":"Ocultar"}</button></div></div></article>`;
+function songs(){const m=new Map();S.vids.forEach(v=>m.set(v.yt,{yt:v.yt,title:v.title,desc:"",date:v.date}));
+ S.songs.forEach(d=>{const k=d.yt||d.id,b=m.get(k)||{yt:k,date:d.ts?.seconds*1000||0};m.set(k,{...b,...d,yt:k,title:d.title||b.title||"Sin título",desc:d.desc??b.desc,date:b.date||d.ts?.seconds*1000||0})});
+ return[...m.values()].filter(s=>CR||!s.hidden).map(s=>{const rs=S.ratings.filter(r=>r.songId==s.yt),avg=rs.length?rs.reduce((a,r)=>a+r.rating,0)/rs.length:0;return{...s,avg,n:rs.length,mine:(S.ratings.find(r=>r.id==s.yt+"_"+V)||{}).rating||0,fv:S.favs.filter(f=>f.songId==s.yt).length,my:(S.favs.find(f=>f.id==V)||{}).songId==s.yt}})}
+function render(){const sc=songs(),nw=[...sc].sort((a,b)=>b.date-a.date),q=($("#q").value||"").toLowerCase();
+ let l=nw.filter(s=>(s.title+s.desc).toLowerCase().includes(q));if(sort=="nota")l.sort((a,b)=>b.avg-a.avg);if(sort=="fav")l.sort((a,b)=>b.fv-a.fv);
+ $("#songs").innerHTML=l.map(card).join("")||`<p class="mu">Cargando vídeos del canal…</p>`;
+ $("#latest").innerHTML=nw.slice(0,3).map(card).join("");
+ $("#stats").innerHTML=[[sc.length,"canciones y vídeos"],[S.ratings.length,"notas de fans"],[S.favs.length,"votos a favorita"],[S.posts.length+S.replies.length,"mensajes en la comunidad"]].map(a=>`<div class="stat"><b>${a[0]}</b>${a[1]}</div>`).join("");
+ const top=[...sc].sort((a,b)=>b.fv-a.fv||b.avg-a.avg),mx=Math.max(1,...top.map(s=>s.fv)),rk=(s,i)=>`<div class="rk"><i style="width:${s.fv/mx*100}%"></i><b>${i+1}</b><span>${esc(s.title)}</span><span class="mu">${s.fv} votos · ${s.avg?s.avg.toFixed(1):"–"} de nota</span></div>`;
+ $("#chip1").innerHTML=`${sc.length}<small>vídeos en la web</small>`;$("#chip2").innerHTML=`${S.favs.length}<small>votos de fans</small>`;
+ $("#mrank").innerHTML=top.slice(0,4).map(rk).join("")||`<p class="mu">Aún sin votos.</p>`;
+ $("#pod").innerHTML=top.length?[1,0,2].map(i=>top[i]?`<div><b>${i+1}</b><h3>${esc(top[i].title)}</h3><span class="mu">${top[i].fv} votos · ${top[i].avg?top[i].avg.toFixed(1):"–"} de nota</span></div>`:"<div></div>").join(""):"";
+ $("#rank").innerHTML=top.slice(3).map((s,i)=>rk(s,i+3)).join("");
+ const ns=S.posts.filter(p=>p.type=="news").sort((a,b)=>(b.ts?.seconds||9e9)-(a.ts?.seconds||9e9));
+ $("#mnews").innerHTML=ns.slice(0,2).map(p=>`<div class="post"><h3>${esc(p.title)}</h3><p class="mu" style="margin:0">${esc(p.body).slice(0,140)}</p></div>`).join("")||`<p class="mu">Sin novedades por ahora.</p>`;
+ for(const t of["news","idea","thread"]){const ps=S.posts.filter(p=>t=="thread"?p.type=="thread"||p.type=="poll":p.type==t).sort((a,b)=>(b.ts?.seconds||9e9)-(a.ts?.seconds||9e9)),open=$$(`#f-${t} input`).filter(i=>i.value).map(i=>[i.id,i.value]);
+  $("#f-"+t).innerHTML=ps.map(p=>{const rp=S.replies.filter(r=>r.pid==p.id).sort((a,b)=>(a.ts?.seconds||9e9)-(b.ts?.seconds||9e9)),vs=S.pv.filter(v=>v.pid==p.id),myv=(S.pv.find(v=>v.id==p.id+"_"+V)||{}).opt;
+   return`<article class="post ${p.creator?"cre":""}"><h3>${esc(p.title)} ${p.creator?'<span class="bd">CREADOR</span>':""} ${p.type=="poll"?'<span class="bd">ENCUESTA</span>':""}</h3><p class="mu" style="margin:.2rem 0 .6rem">${esc(p.name)} · ${when(p.ts)} <button class="mini cr" data-act="delpost" data-id="${p.id}">Borrar</button></p>${p.body?`<p>${esc(p.body).replace(/\n/g,"<br>")}</p>`:""}
+   ${p.type=="poll"?(p.options||[]).map((o,i)=>{const c=vs.filter(v=>v.opt==i).length;return`<button class="opt ${myv===i?"me":""}" data-act="pvote" data-id="${p.id}" data-i="${i}"><i style="width:${vs.length?c/vs.length*100:0}%"></i><span>${esc(o)} · ${c}</span></button>`}).join(""):""}
+   ${rp.map(r=>`<div class="rep"><b>${esc(r.name)}</b> ${r.creator?'<span class="bd">CREADOR</span>':""} <span class="mu">${when(r.ts)}</span> <button class="mini cr" data-act="delrep" data-id="${r.id}">Borrar</button><br>${esc(r.body)}</div>`).join("")}
+   ${t!="news"?`<div class="row" style="margin-top:.8rem"><input id="r-${p.id}" placeholder="Escribe una respuesta" maxlength="500" style="flex:1;margin:0"><button class="btn sm" data-act="reply" data-id="${p.id}" style="margin:0">Responder</button></div>`:""}</article>`}).join("")||`<p class="mu">Todavía no hay nada por aquí. Sé el primero.</p>`;
+  open.forEach(([id,v])=>{const i=document.getElementById(id);if(i)i.value=v})}}
+$("#q").oninput=render;$("#down").onclick=()=>$("#after").scrollIntoView();
+document.addEventListener("click",async e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();return go(g.dataset.go)}
+ const so=e.target.closest("[data-sort]");if(so){sort=so.dataset.sort;$$("[data-sort]").forEach(c=>c.classList.toggle("on",c==so));return render()}
+ const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,d=b.dataset;
+ try{
+ if(a=="play"){b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.y}?autoplay=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`;b.removeAttribute("data-act");return}
+ if(a=="copyrules"){await navigator.clipboard.writeText($("#rules").textContent);return toast("Reglas copiadas")}
+ if(!V)return toast("Conectando, prueba otra vez en un segundo");
+ if(a=="rate"){await setDoc(doc(db,"ratings",d.id+"_"+V),{songId:d.id,voter:V,rating:+d.n});boom(e.clientX,e.clientY);toast("Nota guardada: "+d.n+" de 5")}
+ if(a=="fav"){await setDoc(doc(db,"favs",V),{songId:d.id,voter:V});boom(e.clientX,e.clientY);toast("Voto a tu favorita guardado")}
+ if(a=="pvote"){await setDoc(doc(db,"pollVotes",d.id+"_"+V),{pid:d.id,voter:V,opt:+d.i});boom(e.clientX,e.clientY);toast("Voto registrado")}
+ if(a=="post"){const t=$("#"+d.t2).value.trim(),bd=$("#"+d.b2).value.trim();if(!t||(d.type!="news"&&!bd))return toast("Rellena el título y el mensaje");if(!cool())return;const n=nick();
+  await addDoc(collection(db,"posts"),{type:d.type,title:t.slice(0,80),body:bd.slice(0,1000),name:n,creator:CR,ts:serverTimestamp()});$("#"+d.t2).value=$("#"+d.b2).value="";boom(e.clientX,e.clientY);toast("Publicado")}
+ if(a=="reply"){const i=$("#r-"+d.id),v=i.value.trim();if(!v||!cool())return;await addDoc(collection(db,"replies"),{pid:d.id,body:v.slice(0,500),name:nick(),creator:CR,ts:serverTimestamp()})}
+ if(a=="poll"){const q=$("#pT").value.trim(),o=$("#pO").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,8);if(!q||o.length<2)return toast("Pon una pregunta y 2 opciones o más");
+  await addDoc(collection(db,"posts"),{type:"poll",title:q,body:"",options:o,name:"Mardito",creator:true,ts:serverTimestamp()});$("#pT").value=$("#pO").value="";toast("Encuesta lanzada")}
+ if(a=="addsong"){const y=ytId($("#sUrl").value);if(!y)return toast("Enlace de YouTube no válido");const o={yt:y,hidden:false,ts:serverTimestamp()};if($("#sTitle").value.trim())o.title=$("#sTitle").value.trim();if($("#sDesc").value.trim())o.desc=$("#sDesc").value.trim();
+  await setDoc(doc(db,"songs",y),o,{merge:true});$("#sUrl").value=$("#sTitle").value=$("#sDesc").value="";toast("Guardado")}
+ if(a=="editsong"){const s=songs().find(x=>x.yt==d.id),t=prompt("Título",s.title);if(t===null)return;const ds=prompt("Descripción",s.desc||"");await setDoc(doc(db,"songs",d.id),{yt:d.id,title:t,desc:ds??""},{merge:true});toast("Actualizado")}
+ if(a=="hidesong")await setDoc(doc(db,"songs",d.id),{yt:d.id,hidden:d.h=="1"},{merge:true});
+ if(a=="delpost"&&confirm("¿Borrar esta publicación?"))await deleteDoc(doc(db,"posts",d.id));
+ if(a=="delrep")await deleteDoc(doc(db,"replies",d.id));
+ }catch(err){console.error(err);toast("No se pudo completar (¿reglas de Firestore instaladas?)")}});
+go(location.hash.slice(1)||"inicio");render();
+</script></body></html>
