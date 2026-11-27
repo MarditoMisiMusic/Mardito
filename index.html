@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MarditoMisiMusic</title>
 <link rel="icon" href="https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s160-c-k-c0x00ffffff-no-rj">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf9f6;--ink:#1b1730;--mu:#6c6783;--ln:#e9e4f0;--red:#ff3d57;--vio:#7c4dff;--soft:#f1ecff;--g:linear-gradient(95deg,#ff3d57,#7c4dff)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 'Plus Jakarta Sans',sans-serif}
@@ -59,14 +59,63 @@ dialog{background:#fff;color:var(--ink);border:0;border-radius:24px;padding:1.8r
 pre{background:var(--ink);color:#e8e2ff;border-radius:16px;padding:1rem;overflow:auto;font-size:.78rem;max-height:340px}.cf{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:70}
 @media(max-width:860px){.hero .w,.split,footer .w{grid-template-columns:1fr}.pod{grid-template-columns:1fr}.w{padding:3rem 1.1rem}#burger{display:grid}.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fbf9f6;padding:.6rem 1rem 1rem;border-bottom:1px solid var(--ln);flex-direction:column}.links.open{display:flex}.nv{position:relative}.chip{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+ 
+/* ===== Mejora de estilo (solo CSS) ===== */
+:root{--sh:0 1px 2px #1b17300d,0 12px 32px #1b17300f;--sh2:0 2px 4px #1b17301a,0 28px 60px #7c4dff26}
+::selection{background:#7c4dff;color:#fff}html{scrollbar-color:#7c4dff #fbf9f6}
+body{background:var(--bg) radial-gradient(#1b17300d 1px,transparent 1.2px) 0 0/26px 26px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.stat b,.pod b,.brand{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif}
+h2{font-size:clamp(2.1rem,4.6vw,3.2rem);position:relative;padding-bottom:.55rem;margin-bottom:.6rem}
+h2:after{content:"";position:absolute;left:0;bottom:0;width:56px;height:5px;border-radius:9px;background:var(--g)}
+.cta h2:after{left:50%;transform:translateX(-50%);background:#fff}
+:focus-visible{outline:3px solid #7c4dff;outline-offset:3px;border-radius:10px}
+header{box-shadow:0 8px 30px #1b17300a}.brand{transition:.25s}.brand:hover{transform:scale(1.03)}.brand img{border:3px solid #fff;box-shadow:0 0 0 2px #ff3d57}
+.nv .t{position:relative;transition:.2s}.nv .t.on{background:var(--g);box-shadow:0 8px 20px #7c4dff44}
+.ico{transition:.2s}.ico:hover{background:var(--ink);color:#fff;transform:translateY(-2px) rotate(-6deg)}
+.hero{background:radial-gradient(900px 560px at 88% 12%,#ffd6e0,transparent 62%),radial-gradient(760px 560px at -5% 105%,#dccfff,transparent 62%),radial-gradient(#7c4dff22 1.2px,transparent 1.4px) 0 0/30px 30px}
+.hero h1{letter-spacing:-.045em;line-height:.98;filter:drop-shadow(0 12px 24px #7c4dff2a)}
+.hero p.lead{font-size:1.3rem;line-height:1.6}
+.eyebrow{box-shadow:var(--sh);display:inline-flex;align-items:center;gap:.6rem}.eyebrow:before{content:"";width:9px;height:9px;border-radius:50%;background:#22c1a0;box-shadow:0 0 0 0 #22c1a099;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px #22c1a000}}
+.hero .w>div:first-child>*{animation:up .8s both}.hero .w>div:first-child>*:nth-child(2){animation-delay:.1s}.hero .w>div:first-child>*:nth-child(3){animation-delay:.2s}.hero .w>div:first-child>*:nth-child(4){animation-delay:.3s}.hero .w>div:first-child>*:nth-child(5){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.ph img{border-width:10px;transition:.5s}.ph:hover img{transform:rotate(-2deg) scale(1.02)}
+.ph:after{content:"";position:absolute;width:90px;height:90px;right:-18px;bottom:-18px;border-radius:50%;background:radial-gradient(#ffb400 35%,transparent 36%) 0 0/18px 18px;opacity:.8;z-index:-1}
+.chip{border:1px solid var(--ln);backdrop-filter:blur(8px);background:#ffffffee;font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;line-height:1.1}.chip small{font:600 .8rem 'Plus Jakarta Sans'}
+.btn{background:var(--g);border:0;padding:.9rem 1.8rem;position:relative;overflow:hidden;box-shadow:0 10px 26px #ff3d5740}
+.btn:before{content:"";position:absolute;inset:0 auto 0 -80%;width:50%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:.6s}.btn:hover:before{left:130%}
+.btn:hover{box-shadow:0 16px 36px #7c4dff55}.btn.o{background:#fff;border:2px solid var(--ink);box-shadow:none}.btn.o:hover{background:var(--ink)}.btn.sm{padding:.5rem 1.2rem}
+.btn svg{transition:.2s}.btn:hover svg{transform:translateX(4px)}
+.stats{gap:1.1rem}.stat{position:relative;overflow:hidden;box-shadow:var(--sh);transition:.25s;font-weight:600;color:var(--mu)}.stat:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--g)}.stat:hover{transform:translateY(-5px);box-shadow:var(--sh2)}.stat b{font-size:2.8rem}
+.card{box-shadow:var(--sh)}.song{position:relative}.song:hover{box-shadow:var(--sh2);border-color:#7c4dff55}
+.th{overflow:hidden}.th:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#1b173055);z-index:1;pointer-events:none}.th{transition:.5s}.song:hover .th{background-size:108%}
+.pl{z-index:2;box-shadow:0 10px 30px #1b173040}.pl:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #fff;opacity:.7;animation:ring 2.2s infinite}@keyframes ring{to{transform:scale(1.5);opacity:0}}
+.cb h3{font-size:1.15rem;margin:.2rem 0 .3rem}.cb small{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;color:var(--vio)}
+.st button.on{filter:drop-shadow(0 2px 4px #ffb40066)}
+.fav{box-shadow:0 2px 0 var(--ln)}.fav.on{background:var(--g);border-color:transparent;box-shadow:0 8px 20px #ff3d5744}.fav.on svg{animation:pop .4s}@keyframes pop{50%{transform:scale(1.5)}}
+.pill{transition:.2s;box-shadow:var(--sh)}.pill:hover{transform:translateY(-2px);border-color:var(--vio)}.pill.on{background:var(--g);border:0}
+input,textarea{box-shadow:inset 0 1px 2px #1b17300a}.form{box-shadow:var(--sh);position:relative;overflow:hidden}.form:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--g)}
+.grid>*{animation:up .6s both}.grid>*:nth-child(2){animation-delay:.07s}.grid>*:nth-child(3){animation-delay:.14s}.grid>*:nth-child(4){animation-delay:.21s}.grid>*:nth-child(5){animation-delay:.28s}.grid>*:nth-child(6){animation-delay:.35s}
+.pod>div{box-shadow:var(--sh);position:relative}.pod>div:nth-child(1){padding-bottom:2.6rem}.pod>div:nth-child(3){padding-bottom:1.4rem}.pod>div:nth-child(2){box-shadow:var(--sh2)}
+.pod b{font-size:4.2rem;opacity:.95}.pod>div:not(:nth-child(2)) b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rk{box-shadow:var(--sh);transition:.2s}.rk:hover{transform:translateX(6px);border-color:var(--vio)}.rk b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem}
+.facts div{box-shadow:var(--sh);transition:.2s}.facts div:hover{transform:translateY(-4px) rotate(-.6deg)}
+.split img{border:10px solid #fff;transform:rotate(2deg);transition:.5s}.split img:hover{transform:rotate(-1deg) scale(1.02)}
+.post{box-shadow:var(--sh);transition:.25s}.post:hover{transform:translateY(-3px);box-shadow:var(--sh2)}.post.cre{background:linear-gradient(135deg,#faf7ff,#fff3f5)}
+.opt{transition:.2s}.opt:hover{border-color:var(--vio);transform:translateX(4px)}.bd{letter-spacing:.06em}
+.cta{position:relative;overflow:hidden;padding:4.5rem 2rem;box-shadow:0 30px 70px #7c4dff44}.cta:before,.cta:after{content:"";position:absolute;border-radius:50%;background:#ffffff1f}.cta:before{width:340px;height:340px;left:-90px;top:-140px}.cta:after{width:260px;height:260px;right:-60px;bottom:-120px}.cta>*{position:relative}.cta .btn{background:#fff;color:var(--ink);box-shadow:0 14px 34px #0003}
+footer{position:relative;margin-top:5rem}footer:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--g)}footer a{transition:.2s}footer a:hover{transform:translateX(4px)}
+dialog{border:2px solid #fff;box-shadow:0 40px 120px #7c4dff55}dialog[open]{animation:up .35s}
+#mode{background:var(--g);box-shadow:0 14px 40px #7c4dff66}#toast{background:var(--g);box-shadow:0 14px 40px #7c4dff55}
 </style></head><body>
 <header><div class="nv"><button class="brand" data-go="inicio"><img src="https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s160-c-k-c0x00ffffff-no-rj" alt="Logo"><span>MarditoMisiMusic</span></button>
 <nav class="links" id="links"></nav>
 <a class="ico" href="https://www.youtube.com/channel/UC3DdOEjTEPCvcUnD6nRSyJw" target="_blank" rel="noopener" aria-label="YouTube" id="i-yt"></a><a class="ico" href="https://www.tiktok.com/@marditomisipussymusic" target="_blank" rel="noopener" aria-label="TikTok" id="i-tt"></a><button class="ico" id="burger" aria-label="Menú" style="background:none;border:0;cursor:pointer"></button></div></header>
-
+ 
 <main>
 <div class="v" id="v-inicio">
 <div class="hero"><div class="w"><div>
+<span class="eyebrow" data-t="eye">Comunidad de fans</span>
 <h1 data-t="heroTitle">Fans de MarditoMisiMusic</h1>
 <p class="lead" data-t="heroText">Escucha cada canción en cuanto sale, ponle nota, vota tu favorita y cuéntame qué quieres escuchar después.</p>
 <button class="btn" data-go="canciones">Ver canciones <span class="ia"></span></button><button class="btn o" data-go="foro">Entrar al foro</button></div>
@@ -76,40 +125,40 @@ pre{background:var(--ink);color:#e8e2ff;border-radius:16px;padding:1rem;overflow
 <div class="w s"><div class="sh"><h2>Últimos vídeos</h2><button class="btn o sm" data-go="canciones">Ver todos</button></div><div class="grid" id="latest"></div></div>
 <div class="w s"><div class="split" style="align-items:start"><div><div class="sh"><h2>Top fans</h2><button class="btn o sm" data-go="ranking">Ranking completo</button></div><div id="mrank"></div></div><div><div class="sh"><h2>Novedades</h2><button class="btn o sm" data-go="novedades">Ver todas</button></div><div id="mnews"></div></div></div></div>
 <div class="w"><div class="cta"><h2 data-t="ctaT">Tu opinión decide la próxima canción</h2><p data-t="ctaP" style="opacity:.9;font-size:1.1rem">Deja tu idea o abre un tema en el foro. Todo se lee.</p><button class="btn" data-go="ideas">Proponer una idea</button></div></div></div>
-
+ 
 <div class="v" id="v-canciones"><div class="w"><div class="sh"><div><h2>Canciones</h2><p class="mu" style="margin:0">Los vídeos se cargan solos desde el canal en cuanto se publican.</p></div></div>
 <div class="cr form"><h3>Añadir o actualizar un vídeo a mano</h3><input id="sUrl" placeholder="Enlace de YouTube"><input id="sTitle" placeholder="Título (opcional)"><input id="sDesc" placeholder="Descripción corta"><button class="btn sm" data-act="addsong">Guardar</button></div>
 <div class="bar"><input id="q" placeholder="Buscar una canción"><button class="pill on" data-sort="new">Más recientes</button><button class="pill" data-sort="nota">Mejor nota</button><button class="pill" data-sort="fav">Más votadas</button></div><div class="grid" id="songs"></div></div></div>
-
+ 
 <div class="v" id="v-ranking"><div class="w"><h2>Ranking de fans</h2><p class="mu">Cada persona tiene un voto a favorita (se puede cambiar) y una nota por canción. Vota desde <a href="#" data-go="canciones" style="color:var(--vio);font-weight:700">Canciones</a>.</p><div class="pod" id="pod"></div><div id="rank"></div></div></div>
-
+ 
 <div class="v" id="v-bio"><div class="w"><div class="split"><div><span class="eyebrow">Biografía</span><h2 data-t="bioT">La historia detrás de la música</h2>
 <p data-t="bio1" style="font-size:1.12rem">Mardito Misi empezó haciendo música por pura diversión y acabó montando una comunidad entera. Sus canciones mezclan humor, ritmo y muchísima personalidad.</p>
 <p data-t="bio2" style="font-size:1.12rem">Su musa y mayor crítica es su gata, la protagonista de la foto del canal. Cada tema nuevo pasa primero por su aprobación.</p>
 <p data-t="bio3" style="font-size:1.12rem">Esta web existe para que los fans decidan, opinen y descubran antes que nadie lo que viene.</p></div>
 <img src="https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s800-c-k-c0x00ffffff-no-rj" onerror="this.onerror=null;this.src='https://yt3.googleusercontent.com/AyjPmKVZJ73MYigyFrfz3lcEmDfy0OP9rEVtiGf9EA9LnDv1khXqa7d5aAgrkSO-eJMon8TH=s160-c-k-c0x00ffffff-no-rj'" alt="La gata del canal"></div>
 <div class="facts"><div data-t="f1">Estilo: pop con mucha cara dura</div><div data-t="f2">Productora oficial: una gata</div><div data-t="f3">Base de operaciones: España</div><div data-t="f4">Próximo objetivo: vuestras ideas</div></div></div></div>
-
+ 
 <div class="v" id="v-novedades"><div class="w"><h2>Novedades del autor</h2><p class="mu">Lo próximo que viene, contado por el creador.</p>
 <div class="cr form"><h3>Nueva novedad</h3><input id="nT" placeholder="Título"><textarea id="nB" rows="3" placeholder="Cuenta qué viene"></textarea><button class="btn sm" data-act="post" data-type="news" data-t2="nT" data-b2="nB">Publicar</button></div><div id="f-news"></div></div></div>
-
+ 
 <div class="v" id="v-ideas"><div class="w"><h2>Ideas de los fans</h2><p class="mu">Propón canciones, colaboraciones o vídeos. El creador lo lee todo.</p>
 <div class="form"><input id="iT" placeholder="Tu idea en pocas palabras" maxlength="80"><textarea id="iB" rows="3" maxlength="800" placeholder="Cuéntala con detalle"></textarea><button class="btn sm" data-act="post" data-type="idea" data-t2="iT" data-b2="iB">Enviar idea</button></div><div id="f-idea"></div></div></div>
-
+ 
 <div class="v" id="v-foro"><div class="w"><h2>Foro</h2><p class="mu">Habla con otros fans y responde a las encuestas del creador.</p>
 <div class="cr form"><h3>Encuesta del creador</h3><input id="pT" placeholder="Pregunta"><input id="pO" placeholder="Opciones separadas por comas (Sí, No, Quizá)"><button class="btn sm" data-act="poll">Lanzar encuesta</button></div>
 <div class="form"><input id="tT" placeholder="Título del tema" maxlength="80"><textarea id="tB" rows="3" maxlength="800" placeholder="Escribe tu mensaje"></textarea><button class="btn sm" data-act="post" data-type="thread" data-t2="tT" data-b2="tB">Crear tema</button></div><div id="f-thread"></div></div></div>
-
+ 
 <div class="v" id="v-instalacion"><div class="w"><h2>Instalación</h2>
 <p>1) En Firebase activa <b>Firestore Database</b> y, en Authentication, el método <b>Anónimo</b>. 2) Escribe tu clave secreta de creador, copia las reglas y pégalas en Firestore, Reglas, Publicar. 3) En la web pulsa <b>Ctrl + M + Espacio</b>, escribe la clave y serás creador.</p>
 <input id="clave" placeholder="Tu clave secreta de creador" autocomplete="off"><pre id="rules"></pre><button class="btn" data-act="copyrules">Copiar reglas</button></div></div>
 </main>
-
+ 
 <footer><div class="w"><div><h3 style="font-size:1.4rem">MarditoMisiMusic</h3><p data-t="foot">Web de fans no oficial, hecha con cariño y mucha gata.</p></div><div><h3>Explorar</h3><a data-go="canciones">Canciones</a><a data-go="ranking">Ranking</a><a data-go="novedades">Novedades</a></div><div><h3>Comunidad</h3><a data-go="ideas">Ideas</a><a data-go="foro">Foro</a><a href="https://www.youtube.com/channel/UC3DdOEjTEPCvcUnD6nRSyJw" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@marditomisipussymusic" target="_blank" rel="noopener">TikTok</a></div></div></footer>
-
+ 
 <dialog id="dlg"><h3>Modo creador</h3><p class="mu">Introduce tu clave secreta.</p><input id="pw" type="password" placeholder="Clave" autocomplete="off"><p><button class="btn sm" id="pwok">Entrar</button> <button class="btn o sm" id="pwno">Cancelar</button></p></dialog>
 <div id="mode">Modo creador activo: pincha en cualquier texto para editarlo</div><div id="toast"></div>
-
+ 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInAnonymously}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -216,3 +265,4 @@ document.addEventListener("click",async e=>{const g=e.target.closest("[data-go]"
  }catch(err){console.error(err);toast("No se pudo completar (¿reglas de Firestore instaladas?)")}});
 go(location.hash.slice(1)||"inicio");render();
 </script></body></html>
+ 
