@@ -194,11 +194,24 @@ async function voterId(u){try{const c=new AbortController();setTimeout(()=>c.abo
 onAuthStateChanged(auth,async u=>{if(!u){signInAnonymously(auth).catch(()=>toast("Activa el acceso anónimo en Firebase"));return}U=u;if(!V)V=await voterId(u);render()});
 // vídeos automáticos del canal (RSS de YouTube), se refrescan solos
 const ytId=u=>(String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||[])[1];
-async function loadVids(){const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+CH;let v=[];
- try{const j=await(await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed))).json();v=(j.items||[]).map(i=>({yt:ytId(i.link),title:i.title,date:Date.parse(i.pubDate.replace(" ","T")+"Z")}))}catch(e){}
- if(!v.length)try{const x=new DOMParser().parseFromString(await(await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(feed))).text(),"text/xml");v=[...x.querySelectorAll("entry")].map(e=>({yt:e.getElementsByTagName("yt:videoId")[0].textContent,title:e.querySelector("title").textContent,date:Date.parse(e.querySelector("published").textContent)}))}catch(e){}
- v=v.filter(x=>x.yt);if(v.length){S.vids=v;localStorage.vids=JSON.stringify(v);render()}}
-loadVids();setInterval(loadVids,300000);
+const parseXML=t=>{const x=new DOMParser().parseFromString(t,"text/xml");return[...x.querySelectorAll("entry")].map(e=>({yt:e.getElementsByTagName("yt:videoId")[0]?.textContent,title:e.querySelector("title")?.textContent||"Sin título",date:Date.parse(e.querySelector("published")?.textContent)||0}))};
+const fget=(u,ms=8000)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal,cache:"no-store"})};
+let loading=false;
+async function loadVids(){if(loading)return;loading=true;
+ const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+CH+"&_="+Date.now(),e=encodeURIComponent(feed);
+ const srcs=[
+  async()=>parseXML(await(await fget("https://api.allorigins.win/raw?url="+e)).text()),
+  async()=>parseXML(await(await fget("https://corsproxy.io/?url="+e)).text()),
+  async()=>parseXML(await(await fget("https://api.codetabs.com/v1/proxy?quest="+e)).text()),
+  async()=>((await(await fget("https://api.rss2json.com/v1/api.json?rss_url="+e)).json()).items||[]).map(i=>({yt:ytId(i.link),title:i.title,date:Date.parse(String(i.pubDate).replace(" ","T")+"Z")||0}))
+ ];
+ const res=await Promise.allSettled(srcs.map(f=>f()));
+ const m=new Map(S.vids.map(v=>[v.yt,v]));const before=m.size;
+ res.forEach(r=>{if(r.status=="fulfilled")r.value.forEach(x=>{if(x.yt)m.set(x.yt,{...(m.get(x.yt)||{}),...x})})});
+ loading=false;
+ if(m.size!=before||!S.vids.length){S.vids=[...m.values()].sort((a,b)=>b.date-a.date);localStorage.vids=JSON.stringify(S.vids);render()}}
+loadVids();setInterval(loadVids,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadVids()});addEventListener("focus",loadVids);
 // modo creador (Ctrl+M+Espacio) con clave, sin correos
 const keys=new Set();
 addEventListener("keydown",e=>{keys.add(e.code);if(e.ctrlKey&&keys.has("KeyM")&&keys.has("Space")){e.preventDefault();keys.clear();CR?setCR(false):($("#pw").value="",$("#dlg").showModal())}});
